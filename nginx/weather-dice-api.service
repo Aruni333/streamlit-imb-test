@@ -1,0 +1,16 @@
+[Unit]
+Description=Weather Dice FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/weather-dice
+# Set your real API key here:
+Environment="OPENWEATHER_API_KEY=your_openweathermap_api_key_here"
+ExecStart=/usr/bin/python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
